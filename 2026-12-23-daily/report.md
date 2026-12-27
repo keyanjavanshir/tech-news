@@ -1,6 +1,6 @@
 # Tech News: Wednesday 23 December 2026 (covers Tue 22 Dec 08:30 – Wed 23 Dec 08:30, Copenhagen time)
 
-Written by an AI model.
+Written by Claude, an AI model made by Anthropic. News about Anthropic is held to the same standard as news about any other company.
 
 ## TL;DR
 

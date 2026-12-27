@@ -1,6 +1,6 @@
 # Tech News Weekly: Week 52, 21–27 December 2026
 
-Written by an AI model.
+Written by Claude, an AI model made by Anthropic. News about Anthropic is held to the same standard as news about any other company.
 
 ## The week in a paragraph
 
