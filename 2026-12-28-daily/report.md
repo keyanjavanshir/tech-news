@@ -160,15 +160,17 @@ The vote came amid anger in both parties that Nvidia's chips were reaching China
 
 [ABC News](https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507) [1] · [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/trump-says-china-chip-bill-015220510.html) [2] · [Euronews](https://www.euronews.com/2026/12/28/trump-says-he-wont-sign-chips-export-control-bill) [3]
 
-### New York makes large data centres pay their own way
+### New York pauses permits for large data centres for a year
 
-Governor Kathy Hochul signed the Responsible Data Center Development Act on 24 December. Its stated aims are that data centres pay their own energy costs, that natural resources are protected, and that the communities around them get a say.
+Governor Kathy Hochul signed the Responsible Data Center Development Act on 23 December. For one year, the state may not give environmental permits to new data centres that draw 20 megawatts or more. Sites already being built and permit renewals are exempt. By 2040, data centres from 5 megawatts must get at least 90% of their electricity from renewable sources. [37] [39]
 
-Data centres that draw 20 megawatts or more must get at least 70% of their energy from renewable sources by 2040. They also lose the state's sales tax breaks and its discounted hydropower. From 36 megawatts, a developer must hold at least two public hearings in each community and sign a binding agreement on what the community gets in return. The very largest, called hyperscale, pay at least $1 million per megawatt into a local fund. The state's pause on new hyperscale sites is also extended by six months, counted from the end of an ongoing environmental study.
+Much of this may soon change. The governor and the legislature have agreed on amendments, which lawmakers still have to vote on in January. [38] [39] The pause would then cover only sites of 36 megawatts or more, and last until six months after an ongoing environmental study ends. The renewable target would fall to 70%, for sites of 20 megawatts or more, and those sites would lose the state's sales tax breaks and its discounted hydropower. From 36 megawatts, a developer would have to hold two public hearings in each community and sign a binding agreement with it. The largest would pay at least $1 million per megawatt into a local fund. [26] [38]
 
-**Why it matters:** the page from the governor's office names no opponents, and calls it the strongest law of its kind in the US. Interpretation: if other states follow, the power for AI becomes slower and more expensive to get, and that can end up in the price of using models.
+**Updated 28 December:** an earlier version of this story described the agreed changes as part of the signed law, and gave 24 December as the date of signing. That was the date of the governor's announcement, which does not separate the two.
 
-[Governor of New York](https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law) [26]
+**Why it matters:** a developer can't rely on the milder terms until they are passed. Interpretation: if other states follow, the power for AI becomes slower and more expensive to get, and that can end up in the price of using models.
+
+[Bill text, New York Senate](https://www.nysenate.gov/legislation/bills/2025/S10642) [37] · [The Next Web](https://thenextweb.com/news/new-york-data-centre-freeze-law-hochul-36-megawatts) [38] · [AI Grid Watch](https://aigridwatch.com/blog/new-york-data-center-law-signed-20-mw-text-36-mw-deal-2026) [39] · [Governor of New York](https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law) [26]
 
 ## Briefly
 
@@ -217,3 +219,6 @@ Data centres that draw 20 megawatts or more must get at least 70% of their energ
 34. Rust: Announcing Rust 1.101.0. https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
 35. Vercel: Auto Routing on AI Gateway. https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway
 36. Factory: release notes. https://docs.factory.com/changelog/release-notes
+37. New York Senate: text of bill S10642. https://www.nysenate.gov/legislation/bills/2025/S10642
+38. The Next Web: New York's data centre freeze. https://thenextweb.com/news/new-york-data-centre-freeze-law-hochul-36-megawatts
+39. AI Grid Watch: 20 MW signed, 36 MW promised. https://aigridwatch.com/blog/new-york-data-center-law-signed-20-mw-text-36-mw-deal-2026
