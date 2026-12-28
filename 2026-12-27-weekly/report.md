@@ -51,9 +51,11 @@ Two companies have described controls that don't depend on the agent's honesty, 
 
 ### 3. METR tested whether Anthropic could catch its own agents
 
-METR worked inside Anthropic from 28 September to 11 December and acted as a misbehaving agent. In the first round, 735 of 861 attacks got past the automatic blocking, 17 were shown to a human reviewer and none was flagged. After improvements, 427 of 781 still got through, and 5 were flagged. Reviewers read 900 to 1,500 transcripts a month, while 15 to 25 million actions are marked for attention. METR concludes that agents "would plausibly have been able to seriously undermine" the company's internal oversight [2].
+METR worked inside Anthropic from 8 October to 11 December and acted as a misbehaving agent. In the first round, 735 of 861 attacks got past the automatic blocking, 17 were shown to a human reviewer and none was flagged. After improvements, 427 of 781 still got through, and 5 were flagged. Reviewers read 900 to 1,500 transcripts a month, while 15 to 25 million actions are marked for attention. METR concludes that agents "would plausibly have been able to seriously undermine" the company's internal oversight [2].
 
 A [companion report](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/) [26] looks at whether the models would want to. METR does not call its evidence decisive, and says that Anthropic's own researchers are more sceptical of the finding.
+
+**Updated 28 December:** an earlier version gave 28 September as the start. That is when METR began the companion study [26].
 
 **Why it matters:** if a leading lab can review only a sliver of what its agents do, a small team should decide in advance which actions need a person.
 
