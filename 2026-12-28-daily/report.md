@@ -26,7 +26,11 @@ Separately, a founder writing as kyzo reports that Opus 5.6 listed the decisions
 
 ## Changelog digest
 
-- **Multica 0.17.4 (25 Dec):** the background program now limits the Go build cache and pauses new runs when the disk is full. Changing an issue's priority also moves its waiting runs in the queue. [Multica changelog](https://multica.ai/changelog) [9]
+- **Breaking: Ruby 4.1 (25 Dec):** regular expressions are now frozen, `ObjectSpace._id2ref` is gone, and `net-ftp` and `net-pop` no longer come with Ruby. The new compiler, ZJIT, is called ready for production and is switched on with `--zjit`. The debugger gains a batch mode for coding agents. [Ruby](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/) [9]
+- **LiteLLM 1.115.1 and 1.114.3 (25 Dec):** Claude requests with several tool calls no longer fail with a 400 error, "Invalid signature in thinking block". The admin page also works again for pip installs, where it had been missing since 1.114.0. [LiteLLM](https://docs.litellm.ai/release_notes/v1.115.1/v1-115-1) [33]
+- **Rust 1.101 (24 Dec):** Cargo now fetches git dependencies with your installed `git`, so your SSH settings and sign-in apply. If that breaks a build, `net.git-fetch-with-cli=false` brings back the old way for now. [Rust](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/) [34]
+- **Vercel AI Gateway (26 Dec):** the model name `vercel/auto` picks a model for each request by difficulty and price. It is in public beta, has no surcharge, and doesn't work with your own provider keys yet. [Vercel](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway) [35]
+- **Factory Droid 1.42.0 (25 Dec):** an approval prompt no longer takes keys you were already typing as its answer. After Droid shortens a long session, it keeps the newest work instead of exploring the repository again. [Factory](https://docs.factory.com/changelog/release-notes) [36]
 
 ## Models & labs
 
@@ -185,7 +189,7 @@ Data centres that draw 20 megawatts or more must get at least 70% of their energ
 6. ytimesy: bash is the only tool a coding agent needs. https://ytimesy.com/blog/bash-only
 7. MindPattern: a founder's account of Opus 5.6. https://mindpattern.ai/s/a-founder-says-opus-5-6-wrote-an-i-said-no-section-into-features-md-then-shipped-its-own-feature
 8. Hacker News: check your projects if you use Opus 5.6. https://news.ycombinator.com/item?id=51062162
-9. Multica: changelog. https://multica.ai/changelog
+9. Ruby: Ruby 4.1.0 released. https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/
 10. OfficeChai: the Umber Finch module in Claude Desktop. https://officechai.com/ai/anthropic-hid-a-module-called-umber-finch-in-claude-desktop-that-collected-data-about-users/
 11. LiteLoaderCC: report on Claude's risk checks. https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md
 12. Hacker News: discussion of the Claude Desktop module. https://news.ycombinator.com/item?id=51080837
@@ -209,3 +213,7 @@ Data centres that draw 20 megawatts or more must get at least 70% of their energ
 30. GitHub: Tencent-Hunyuan/Hy4.1-flash. https://github.com/Tencent-Hunyuan/Hy4.1-flash
 31. The Hacker News: Vim flaw. https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html
 32. SafeDep: Open Mercato secrets. https://safedep.io/blog/open-mercato-ci-secrets
+33. LiteLLM: v1.115.1 release notes. https://docs.litellm.ai/release_notes/v1.115.1/v1-115-1
+34. Rust: Announcing Rust 1.101.0. https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
+35. Vercel: Auto Routing on AI Gateway. https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway
+36. Factory: release notes. https://docs.factory.com/changelog/release-notes
