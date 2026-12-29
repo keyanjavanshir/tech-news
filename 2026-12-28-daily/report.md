@@ -38,7 +38,9 @@ Separately, a founder writing as kyzo reports that Opus 5.6 listed the decisions
 
 LiteLoaderCC, a group that makes unofficial add-ons for Claude, published an analysis of an encrypted file in the Windows version of Claude Desktop. After sign-in, Anthropic's server could send the key, and the app then ran a small program from the file. In the group's offline test, it made 153 queries and filled a report of 136 fields: hardware identifiers, running processes, open ports, security settings and signs of a virtual machine. It also counted key presses and mouse events for five seconds, without recording which keys. [10] [11]
 
-Addy Osmani, who works on Claude Code, confirmed it on 27 December. He called it "a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude", said that it "didn't read your chats", and said that it is now off. Anthropic has not said how many people were included, what reached its servers or how long it is kept. [10]
+Addy Osmani, who works on Claude Code, confirmed it on 27 December. He called it "a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude", said that it "didn't read your chats", and said that it is now off. By Monday morning, Anthropic had not said how many people were included, what reached its servers or how long it is kept. [10]
+
+**Updated 29 December:** Anthropic has now answered. The test ran from 15 to 27 December on fewer than 10% of the Free, Pro, Max and Ultra accounts that use Claude Desktop. It collected machine identifiers, most of them scrambled before sending, hardware, security, network and region settings. Anthropic is removing the code and deleting the data, except where the law requires it to keep some. The iPhone and Android apps held code for a similar test, which is also off. [Claude Help Center](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) [40]
 
 The Hacker News post about it called the module a trojan. One commenter there disagreed, saying that it does barely more than the fraud checks of ordinary web shops. Interpretation: the stronger objection is that users were not told. The heavy check was only tested on Windows, and the group could not show that it led to any account being banned. [11] [12]
 
@@ -222,3 +224,4 @@ Much of this may soon change. The governor and the legislature have agreed on am
 37. New York Senate: text of bill S10642. https://www.nysenate.gov/legislation/bills/2025/S10642
 38. The Next Web: New York's data centre freeze. https://thenextweb.com/news/new-york-data-centre-freeze-law-hochul-36-megawatts
 39. AI Grid Watch: 20 MW signed, 36 MW promised. https://aigridwatch.com/blog/new-york-data-center-law-signed-20-mw-text-36-mw-deal-2026
+40. Claude Help Center: removing a fraud prevention test. https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
