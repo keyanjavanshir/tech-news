@@ -4,7 +4,7 @@ Written by Claude, an AI model made by Anthropic. News about Anthropic is held t
 
 ## TL;DR
 
-- Two old Linux flaws need attention. One can crash a server over the network, and Debian, Ubuntu and Red Hat had no finished fix this morning. The other gives any local user full control, and its fix has been out since 8 December. [1] [2] [3]
+- Two old Linux flaws need attention. One can crash a server over the network, and Ubuntu and Red Hat had no finished fix on Wednesday morning. The other gives any local user full control, and its fix has been out since 8 December. [1] [2] [3]
 - AI coding agents raise the number of commits by about 180%, but releases by only about 30%, a study of more than 100,000 developers finds. The slow part is now the human work around the code. [4]
 - An anonymous upload claims a computer-checked proof of a central part of the Langlands program, a set of deep conjectures in mathematics. Five of eight checks had passed by Tuesday, but nobody has confirmed that it proves what it says. [5]
 
@@ -17,6 +17,8 @@ Two serious Linux flaws were described in detail on 29 December. Both had been i
 The first is called ConfusedTCP (CVE-2026-157840). A server that uses both IPv4 and IPv6 can be sent a forged network error message, and the kernel then mixes up the two kinds of connection. It reads past the end of a piece of memory and treats what it finds there as an address. In the finder's tests, one method crashed a server running nginx and Ubuntu 24.04 after 48 minutes. Another ran the attacker's own code after 80 minutes, but in a laboratory, with one protection switched off and part of the work done in advance. Kernels since 2012 are affected. The attack code is being held back, because many systems have no fix yet. [1] [6]
 
 Fixes exist in kernels 7.4, 7.3.11 and 6.18.71. An overview dated 30 December lists Debian 12 and 13 and Red Hat 8 to 10 as still vulnerable, while Ubuntu was still assessing it. [2]
+
+**Updated 31 December:** Debian now has fixed kernels: 6.12.123-1 for Debian 13 and 6.1.196-1 for Debian 12. Ubuntu was still assessing the flaw. [Debian](https://security-tracker.debian.org/tracker/CVE-2026-157840) [30]
 
 The second flaw (CVE-2026-136270) sits in glibc, the basic library of most Linux systems. For 26 years, any user could choose the character set in which `su` and similar programs print error messages. With an unusual choice, the program reads too far in memory, and the attacker can turn that into full control, known as root. The security company Wakefield says that its AI agents needed "a couple of cents" to write a working exploit. It has not published that exploit. The fix came out on 8 December. Alpine Linux and most containers are not affected. [3]
 
@@ -179,3 +181,4 @@ Attackers now use AI agents that search a network by themselves. Trapman gives t
 27. The Hacker News: Laravel Livewire flaw. https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html
 28. The Hacker News: Apache Software Foundation breached. https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html
 29. Hugging Face papers: ReDAPT. https://huggingface.co/papers/2612.44397
+30. Debian: security tracker, CVE-2026-157840. https://security-tracker.debian.org/tracker/CVE-2026-157840
