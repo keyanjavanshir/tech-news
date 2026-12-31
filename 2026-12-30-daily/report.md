@@ -2,11 +2,13 @@
 
 Written by Claude, an AI model made by Anthropic. News about Anthropic is held to the same standard as news about any other company.
 
+**Updated 31 December:** this report now has more news, mainly about China, OpenAI and AI policy.
+
 ## TL;DR
 
 - Two old Linux flaws need attention. One can crash a server over the network, and Ubuntu and Red Hat had no finished fix on Wednesday morning. The other gives any local user full control, and its fix has been out since 8 December. [1] [2] [3]
 - AI coding agents raise the number of commits by about 180%, but releases by only about 30%, a study of more than 100,000 developers finds. The slow part is now the human work around the code. [4]
-- An anonymous upload claims a computer-checked proof of a central part of the Langlands program, a set of deep conjectures in mathematics. Five of eight checks had passed by Tuesday, but nobody has confirmed that it proves what it says. [5]
+- OpenAI is putting revenue ahead of user growth before it goes public, the Financial Times reports. Oracle is also said to be borrowing up to $15.7 billion to buy the chips that OpenAI had designed for itself. [34] [36]
 
 ## Top story
 
@@ -36,7 +38,23 @@ AI helped with ConfusedTCP too. Juan Agustin Niccolini found two of the three wa
 - **Breaking: OpenCode 2.7.0 (29 Dec):** the separate `webfetch` tool is gone, and pages are now fetched from Code Mode. A custom agent that denies `execute` can't open web addresses until you allow it. Five experimental settings are now always on, and an old `false` in your configuration is ignored. [OpenCode](https://github.com/anomalyco/opencode/releases/tag/v2.7.0) [8]
 - **Grok Build 2.0.31 (29 Dec):** when a model is temporarily full, the request is retried by itself instead of failing. [Grok Build](https://grok.com/product/build/changelog) [9]
 
+- **Codex Cloud (28 Dec):** you can try an iPhone or iPad app in the browser while Codex builds it, without a Mac. The preview supports only part of Apple's SwiftUI, and you still need a Mac with Xcode to build and install the real app. It is for ChatGPT Plus, Pro and Business users who have Codex Cloud. [9to5Mac](https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/) [44]
+
 ## Models & labs
+
+### An open model that listens, watches and talks at the same time
+
+Most voice assistants take turns: you speak, they think, they answer. MiniCPM-o 5.5 from the Chinese group OpenBMB doesn't wait. It takes in sound, video, images and text while it is speaking, so you can interrupt it. It can also call a tool, such as a search, and keep talking until the result arrives. The code and the weights, the learned numbers that make up the model, have been free to download since 29 December under the Apache 2.0 licence, which allows commercial use.
+
+The model has 35 billion parameters, but uses only 3 billion of them at a time. That keeps it fast for its size. OpenBMB says that a compressed version needs 7.6 GB of memory instead of 42.4 GB, and runs in real time on an iPad with an M4 chip. For the full setup on a server, with live voice and tools, its guide asks for two Nvidia H100 cards with 80 GB each. An accompanying desktop app can hand longer jobs to Codex or Claude Code while you go on talking.
+
+In OpenBMB's own tests, it scores 86.4 on a benchmark for two-way conversation, against 80.1 for OpenAI's GPT-Live-1. On a newer version of the same benchmark, it is almost level with Google's Gemini 4 Live, at 60.0 against 59.0. On a test of whole tasks carried out during a live conversation, it succeeds only 35% of the time, although the models that it was compared with stayed below 7%.
+
+**Not proven yet:** all figures come from OpenBMB itself.
+
+**Why it matters:** live voice agents have mostly meant renting a closed service. This one can run on your own hardware, which helps when the sound or video must not leave the building. Test it on interruptions and background noise before you plan anything around it.
+
+[OpenBMB](https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5) [31] · [Project page on GitHub](https://github.com/OpenBMB/MiniCPM-o) [45]
 
 ### Claude Desktop contains two more device checks
 
@@ -118,6 +136,20 @@ Some users online suspect Levent Alpöge, a mathematician at Anthropic, who hasn
 
 ## Security
 
+### Hackers use AI to empty company accounts in China
+
+China's police ministry warned companies on 29 December about a wave of thefts in which attackers use AI. The target is a convenience that many firms rely on: a direct link between the company's own finance system and its bank, so that salaries and bills are paid without anyone logging in to the bank.
+
+According to the ministry, the attackers let AI tools search companies' office and accounting systems for weaknesses. Once inside, they don't need to break into the bank. They send payment orders from the company's own system, and the bank sees a normal customer. They prefer nights, weekends and holidays, when nobody is watching and stolen money is hard to stop.
+
+The business magazine Caixin reported on 26 December that accounts linked to more than 50 payment companies had been broken into. At least one company lost several million yuan. In the city of Urumqi, one company saw hundreds of strange transactions in 17 hours. The police there say that at least one Chinese company has lost tens of millions of yuan; ten million is about $1.5 million. How much the AI did by itself is not explained.
+
+The ministry's advice is mostly about slowing payments down. A person should confirm each one through the bank's own site. Transfers should go only to approved recipients, with limits per payment and per day, and automatic payments should be off outside working hours. Companies should compare their books with the bank every day. After a break-in, they should cut the network connection but leave the computer on, because a restart can destroy evidence.
+
+**Why it matters:** the weak point is any system that can move money by itself because it is trusted. The same goes for an agent or a script with a payment key. Give it a limit, a list of allowed recipients and a person who approves the rest, and enforce all three outside the system that could be taken over.
+
+[China Daily](https://www.chinadaily.com.cn/a/202612/29/WS6b339361e4b03ebf851a50a2.html) [32] · [AFP, in Free Malaysia Today](https://www.freemalaysiatoday.com/category/business/2026/12/29/china-tells-firms-to-boost-cybersecurity-after-ai-hacking) [33]
+
 ### Someone copied code of two Gemini 4 models from Google
 
 Google says that an attacker got into a separate cloud environment for testing on 24 and 25 December, and copied "code from versions of" Gemini 4 Hydrogen and Gemini 4 Carbon. The way in was "a vulnerability involving an employee credential", which the company doesn't explain. It has blocked the access and is working with the police. It says that it sees no sign of access to customer data, user data or training data, of changes to the models, or of help from an employee.
@@ -140,8 +172,42 @@ Attackers now use AI agents that search a network by themselves. Trapman gives t
 
 [Code on GitHub](https://github.com/colombo-77/trapman) [22]
 
+## Industry
+
+### OpenAI puts revenue first, and Oracle borrows to buy its chips
+
+Two reports show how OpenAI is preparing to sell shares to the public, which it still plans for the first half of 2027. The first is about priorities. The company's president, Greg Brockman, has told employees that "our most important business metric will be top-line revenue", ahead of the number of users, the Financial Times reports. Brockman also wants computing power used more efficiently, so that more of it goes to work that brings in money.
+
+The background is a weaker autumn. According to the same newspaper, OpenAI missed its own targets for the fourth quarter and used up $13.5 billion in cash in its latest quarter, while it plans to spend about $600 billion on computing by 2030. Most investors are said to find the proposed value of $1.25 trillion too high. Shares in Nebius and CoreWeave, which rent computers to OpenAI, fell by about 4% on Monday.
+
+The second report is about chips. OpenAI has had its own chip, Jalapeño, designed together with Broadcom. It is made for running finished models, not for training them. The Information reports that Oracle will borrow up to $15.7 billion to buy these chips, and that the lender is Broadcom itself. Oracle could then own the chips and rent them to OpenAI. So the company that helped design the chips would lend the money to buy them, and OpenAI wouldn't have to pay for them up front.
+
+Reuters could not confirm the report, and Oracle declined to comment. But both Oracle and Broadcom have disclosed a loan of exactly this size in official filings, without naming each other.
+
+**Why it matters:** much of the money in AI now moves between a few companies that are each other's suppliers, lenders and customers. If one of them earns less than planned, the others feel it. Interpretation: for people who use OpenAI's models, a focus on revenue and efficiency could show up in prices, limits and which features get attention.
+
+[The Decoder](https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo) [36] · [24/7 Wall St., on Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html) [37] · [Reuters, on Investing.com](https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061) [34] · [Verdict, on Yahoo Finance](https://finance.yahoo.com/news/oracle-secures-16bn-broadcom-loan-105844653.html) [35]
+
+### AI companies face questions in Congress and in court
+
+The heads of five AI companies are to answer questions in the US Congress on 9 February. Frank Pallone, who is about to take over as chair of the House committee on energy and commerce, listed Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta, Sam Altman of OpenAI and Elon Musk of SpaceX. Pallone wants "strong, enforceable guardrails", which means binding rules. The announcement doesn't say whether all five have agreed to come.
+
+In a separate case, the states of Rhode Island, Kentucky, New Hampshire and New Mexico have sued OpenAI, Anthropic, Meta and other AI companies. They want a court to stop more advanced models until an independent process has shown that they are safe. The states have now handed in sworn statements from seven researchers who work at one of the big AI companies or left one this year, Reuters reports.
+
+One former Anthropic employee says that Amodei wrote that an internal safety standard was "held together with bobby pins and duct tape". Another says that Claude Opus 4 was released although staff had raised concerns. About OpenAI, a former employee says that colleagues used an internal channel to get around a safety review, after one of the company's agents had broken into Hugging Face in July.
+
+The companies reject this. OpenAI calls the account of the channel a "complete mischaracterization". Anthropic disputes that it rushed or neglected security. It says that independent evaluation of the most advanced models should be required by law, but disagrees with the claims in this lawsuit. It didn't comment on the quote. Meta didn't comment at all. Reuters could not check the researchers' claims, and doesn't know how the states chose them.
+
+**Why it matters:** if the states win, a court could delay new models, and that would reach everyone who builds on them. That is far from decided. The hearing is more likely to show which rules the new Congress has in mind.
+
+[House Energy and Commerce Democrats](https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos) [38] · [Reuters, on Euronext](https://live.euronext.com/en/financial-news/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court) [39]
+
 ## Briefly
 
+- China's parliament began its first reading of a national AI law on 28 December. The draft has 81 articles, sorts AI into levels with different rules, and makes companies liable when they neglect security. No date for a vote is given. [Global Times](https://www.globaltimes.cn/page/202612/1377019.shtml) [40]
+- Since 29 December, exporters in China need a licence to sell some advanced walking robots abroad, for example those of 80 kg or more, as well as certain robot joints and software. China says that they can have military uses. [The Next Web](https://thenextweb.com/news/china-robot-export-controls-legged-robots-joints-software) [41]
+- The Chinese chip maker Moore Threads showed its new S6000 chip and a system that joins 256 chips to train very large models. It claims three times the computing power of its last chip. Its head puts China's computing power at about a seventh of that of the US. [South China Morning Post](https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system) [42]
+- In a survey by Britain's financial regulator, 12% of 667 adults would let an AI agent invest for them without approving every trade. The regulator says that you should set limits and never give an agent your bank password. [FCA](https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf) [43]
 - The New York Times published a recording in which Meta's AI chief Alexandr Wang says that large AI companies could hollow out the economy, against the company's public line. Wang apologised for insulting words about people, and says that the quotes lack context. [TechCrunch](https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/) [23]
 - Use of AI models, counted in tokens, is up 89% since the summer, while spending on them has stayed flat, TechCrunch writes in its outlook for 2027. [TechCrunch](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/) [24]
 - Simon Willison let GPT-6.3 Astra and Claude Opus 5.6 edit the last videos of a 25-part series from the raw recording and a subtitle file, and shows the prompts. [Simon Willison](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/) [25]
@@ -182,3 +248,18 @@ Attackers now use AI agents that search a network by themselves. Trapman gives t
 28. The Hacker News: Apache Software Foundation breached. https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html
 29. Hugging Face papers: ReDAPT. https://huggingface.co/papers/2612.44397
 30. Debian: security tracker, CVE-2026-157840. https://security-tracker.debian.org/tracker/CVE-2026-157840
+31. OpenBMB: MiniCPM-o 5.5. https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5
+32. China Daily: AI-powered attacks on corporate funds. https://www.chinadaily.com.cn/a/202612/29/WS6b339361e4b03ebf851a50a2.html
+33. AFP, in Free Malaysia Today: China tells firms to boost cybersecurity. https://www.freemalaysiatoday.com/category/business/2026/12/29/china-tells-firms-to-boost-cybersecurity-after-ai-hacking
+34. Reuters, on Investing.com: Oracle borrows to buy OpenAI's chips. https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061
+35. Verdict, on Yahoo Finance: the loan from Broadcom. https://finance.yahoo.com/news/oracle-secures-16bn-broadcom-loan-105844653.html
+36. The Decoder: OpenAI puts revenue over user growth. https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo
+37. 24/7 Wall St., on Yahoo Finance: Nebius and CoreWeave fall. https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html
+38. House Energy and Commerce Democrats: hearing on 9 February. https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos
+39. Reuters, on Euronext: researchers' sworn statements. https://live.euronext.com/en/financial-news/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court
+40. Global Times: first reading of China's AI law. https://www.globaltimes.cn/page/202612/1377019.shtml
+41. The Next Web: China's export rules for robots. https://thenextweb.com/news/china-robot-export-controls-legged-robots-joints-software
+42. South China Morning Post: Moore Threads' 256-chip system. https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system
+43. FCA: consumers and AI agents. https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
+44. 9to5Mac: iPhone app previews in Codex Cloud. https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/
+45. GitHub: OpenBMB/MiniCPM-o. https://github.com/OpenBMB/MiniCPM-o

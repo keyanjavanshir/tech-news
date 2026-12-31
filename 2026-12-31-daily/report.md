@@ -2,6 +2,8 @@
 
 Written by Claude, an AI model made by Anthropic. News about Anthropic is held to the same standard as news about any other company.
 
+**Updated 31 December, later in the day:** this report now has more news from Europe and China, and gives more results for other tools in the story about interrupted agents.
+
 ## TL;DR
 
 - The US standards agency NIST wants two of the most used kinds of encryption keys, P-256 and Ed25519, gone after 2027. That is eight years earlier than it planned in October. [1] [2]
@@ -43,17 +45,35 @@ By Nvidia's own measurements, more rounds help a lot. On SWE-bench Verified, a s
 
 [Model page](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) [9] · [Paper](https://huggingface.co/papers/2612.47240) [10]
 
+### Alibaba's new image model edits step by step, but is no longer open
+
+Ask an image model for ten small changes in a row, and the face or the background often drifts a little each time. Alibaba says that its new Qwen-Image-3.5, released on 30 December, keeps the untouched parts the same through more than 100 edits. In its own demonstration, it changes the clothes of the Mona Lisa 500 times. It can also combine up to ten pictures in one request and make images with a transparent background.
+
+The price is low. One edit at normal size costs about 2 US cents, so a chain of 100 costs about $2. In blind votes on the comparison site Arena, it shares its score for editing single images with a version of OpenAI's GPT Image 2.6, and is just ahead of Google's Nano Banana 3. For making new images from text, it is in eighth place.
+
+There are two catches. The setting that protects the untouched areas is off by default. And unlike Qwen-Image-2.1, whose weights could be downloaded for non-commercial use, this model runs only on Alibaba's cloud. There is no option that keeps the processing inside the EU.
+
+**Not proven yet:** Alibaba hasn't published how it measured the 100 edits, and the public rankings don't test long chains.
+
+**Why it matters:** cheap, steady edits are useful for product pictures and storyboards. But if you built on Qwen because you could run it yourself, this version isn't a replacement. For customer data in Europe, check first where it would be processed.
+
+[Alibaba](https://qwen.ai/blog?id=qwen-image-3.5) [26] · [MarkTechPost](https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/) [27] · [DataNorth](https://datanorth.ai/news/qwen-image-3-5-100-edits) [28]
+
 ## Engineering practice
 
 ### Press Ctrl-C, and your agent may do the job twice
 
-What does a coding agent know after you stop it in the middle of a command? Only what its program writes in the history. Researchers from Peking University, Fudan and other Chinese universities tested what that is in 15 coding agents, including Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode and Pi. In 144 of 226 situations, the history was wrong or left something important out. Most often, it claimed more than the program could know.
+What does a coding agent know after you stop it in the middle of a command? Only what its program writes in the history. Researchers from Peking University, Fudan and other Chinese universities tested what that is in 15 coding agents, including Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode and Pi. Every one of them got something wrong. In 144 of 226 situations, the history was incorrect or left something important out. Most often, it claimed more than the program could know.
 
-Figure 1 shows one case. An agent starts a paid job on a remote service, and the user presses Ctrl-C after one second. The job runs on. But when the session resumes, Claude Code tells the model "The tool use was rejected", as if nothing had started. Open models then often paid a second time or drew a replacement. Claude Opus 5.5 didn't pay twice, but in 14 of 15 runs it told the user that the image didn't exist. In a similar test with a deployment, without a documented way to check its status, Opus deployed again in 14 of 15 runs. GPT in Codex, which sees the word "aborted", checked first every time.
+The exact words decide what happens next. In one test, a command had already done its work when the user pressed Ctrl-C, so running it again was a mistake. The researchers kept everything else the same, gave open models the message from one agent after another, and counted the repeats (Figure 1). Claude Code's message says that the command "was rejected", and the models ran it again in 29 of 30 runs. With Codex's single word "aborted", they did so in 10 of 15. Copilot CLI says that the work may be missing, half done or complete, and there it happened once in 15 runs.
 
 ![](figure-1.png)
 
-*Figure 1. Note: one test case from the study, with Claude Code 2.1.330. Source: Xie and others, 29 December 2026 [3]*
+*Figure 1. Note: open models in Claude Code, with only the message changed; 30 runs for Claude Code's message and 15 for each of the others. Source: Xie and others, 29 December 2026 [3]*
+
+The agents fail in different ways. Gemini CLI sometimes removes the stopped command from the history, and tells the model that no job is running while one still is. Hermes came closest to getting it right, with 13 of 15 situations.
+
+Stronger models are not immune. In a test with a deployment, without a documented way to check its status, Claude Opus 5.5 in Claude Code deployed again in 14 of 15 runs. GPT in Codex checked first every time. But when GPT was shown Claude Code's message instead, it deployed twice in 4 of 14 runs. In a similar test with a paid image job, open models paid a second time in 11 of 15 runs. Opus never did, but in 14 of 15 runs it told the user that the image didn't exist.
 
 The repair is small. The researchers replaced the message with one that says that the outcome is unknown, that the job may still be running, and that the model should check before it tries again. They also made sure that started commands stay in the history. Across five agents and five families of open models, repeated actions fell from 203 of 315 runs to 11 of 314. In four open-source agents, the change took 2 to 49 lines. The tests used versions from November, and a new check on 7 December gave nearly the same picture.
 
@@ -129,6 +149,32 @@ The two companies need each other. Anthropic rents computing power from SpaceX a
 
 [The Next Web](https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation) [15] · [Yahoo Finance](https://finance.yahoo.com/technology/article/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html) [16]
 
+### Five bids for Europe's giant AI computing sites
+
+The EU wants its own large computing centres for AI, so that European companies and researchers depend less on American clouds. It calls the biggest ones gigafactories, and each needs at least 100,000 AI chips. The deadline for bids was this week, and the European Commission has received five: two from Germany and one each from Italy, Spain and Portugal. Only three sites will be chosen, so at least two bids will lose.
+
+Italy almost stayed out. A plan with Telecom Italia and the defence company Leonardo fell apart, because they doubted that customers would use enough computing power to pay for it. On the last day, Domyn, a Milan company that builds AI models for banks and other regulated businesses, sent in its own bid. It is small for such a project: it had sales of about €2.7 million in 2025 and lost about €10.3 million. Its partners, site and funding are not public.
+
+Spain and Portugal had planned a joint bid, but didn't agree in time. Spain proposes a site in Catalonia, where a state-owned company would hold almost half, and Portugal one in Sines. In Germany, Deutsche Telekom had said that it would apply for a site in Bavaria. No Nordic country is on the list, although Nokia, Telia and three partners announced a bid in November.
+
+The whole plan should cost about €30 billion. About €10 billion is to be public money, and most of that still has to be approved in the EU's next long-term budget. Private investors must bring the other €20 billion. The bids are opened on 7 January, and companies can apply for up to four smaller sites until 4 February.
+
+**Why it matters:** the Italian case shows the real question, which is whether there are enough paying customers in Europe. If the sites are built, they could give European teams another place to train and run models. That is years away and depends on money that isn't there yet.
+
+[The Next Web](https://thenextweb.com/news/tim-italy-ai-gigafactory-bid-dropped) [29]
+
+### China may answer the US chip law in small steps
+
+A US law that blocks the sale of the most powerful AI chips to China takes effect on 2 January, according to Bloomberg. It also limits China's access to the machines that make chips. President Trump is against it, but is letting it become law without a signature. China has promised "resolute countermeasures" without saying which.
+
+Researchers and advisers to the Chinese government expect it to begin carefully, Bloomberg reports. Wu Xinbo, who advises the foreign ministry, expects "some early warning" first. A former diplomat lists milder steps: buying less from American farmers, trade measures against US medicines, or limits on materials such as yttrium. A harder one is also on the table. According to Reuters, China has considered stopping all exports of rare earths, a group of metals that many electronics need.
+
+Both sides have reasons to hold back. They recently extended their truce on trade until July, and China still needs American aircraft engines and spare parts. The law itself also works slowly. The US has 150 days to reach an agreement with its allies about the chip machines, and can add 90 more. The rules could stop the Dutch company ASML from servicing its machines in China, and both the Netherlands and Japan have criticised the law. Taiwan's economy minister expects little effect on the island's chip makers beyond higher costs for following the rules.
+
+**Why it matters:** chips, the metals in them and the machines that make them cross these borders many times. For developers, the effect would come indirectly, through the price and supply of hardware. Interpretation: it also gives Chinese labs one more reason to build models that need less computing power, or run on Chinese chips.
+
+[The Next Web](https://thenextweb.com/news/china-retaliation-us-chip-law-early-warning-taiwan) [30]
+
 ### From tomorrow, Californians can ask for a human
 
 A new law in California, AB 1609, gives customers a way past the chatbot. From 1 January, large companies must offer a simple way to reach a person during business hours, by voice command, in the chat or in a menu. They should connect the customer within 15 minutes or book an appointment within one business day. The total waiting time should stay under an hour. A chatbot may not pretend to be a person.
@@ -141,6 +187,7 @@ The law covers companies with more than $500 million in yearly US revenue that s
 
 ## Briefly
 
+- Spanish police have arrested a 21-year-old over the attack on the traffic authority DGT, and say that an AI tool automated much of it. The attack has caused trouble for drivers for more than a week. Officers found data from the authority in a search, but haven't said what kind or how many people it affects. No court has found the suspect guilty. [The Next Web](https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil) [31]
 - Ladybird, a new browser with its own engine, now has a first test version for Windows, for x64 computers only. Its makers promise no security yet. [Ladybird](https://ladybird.org/posts/windows-alpha/) [18]
 - Jonathan Huang explains step by step how language models work, from counting word pairs to attention, with tables and short code. [Guide](https://www.jonathanlhuang.com/llms/) [19]
 - A customer has sued Anthropic in California over Umber Finch, the hidden device check that it has since removed from Claude Desktop. The complaint asks to represent other users too. No court has ruled on anything yet. [Complaint](https://www.hallattorneys.com/dockets/anthropic) [20]
@@ -177,3 +224,9 @@ The law covers companies with more than $500 million in yearly US revenue that s
 23. GitHub Advisory Database: SGLang. https://github.com/advisories/GHSA-cpqq-22v3-2wfm
 24. Hugging Face papers: Ruler-SI. https://huggingface.co/papers/2612.43788
 25. Product Hunt: Bloodmotion. https://www.producthunt.com/products/bloodmotion
+26. Alibaba: Qwen-Image-3.5. https://qwen.ai/blog?id=qwen-image-3.5
+27. MarkTechPost: Qwen-Image-3.5, features and prices. https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/
+28. DataNorth: Qwen-Image-3.5, prices and EU access. https://datanorth.ai/news/qwen-image-3-5-100-edits
+29. The Next Web: Italy and the EU's AI gigafactories. https://thenextweb.com/news/tim-italy-ai-gigafactory-bid-dropped
+30. The Next Web: China's answer to the US chip law. https://thenextweb.com/news/china-retaliation-us-chip-law-early-warning-taiwan
+31. The Next Web: arrest over the attack on Spain's traffic authority. https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil
