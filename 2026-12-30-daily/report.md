@@ -62,6 +62,8 @@ After Anthropic removed the hidden check called Umber Finch from Claude Desktop,
 
 Sift is not entirely secret. Sulat reports that Anthropic names it on its public list of suppliers, under fraud detection. But the privacy policy doesn't name it, and the script loads from an address that belongs to Anthropic. Updating the app does not remove it.
 
+**Updated 1 January:** Anthropic now says that Sift also received the titles of chats, projects and artifacts by mistake, from June 2024 to December 2026, and in limited cases the location of phones. It is fixing this, and Sift is deleting the data. Restart Claude Desktop and reload open tabs. [Claude Help Center](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) [46]
+
 The second, Glistening Summit, is Anthropic's own. A note in the code calls it an "anti-fraud control" for signing in, and it can read 23 details about the browser and computer. In the current version, the function that decides whether it runs always answers no. Whether it ran earlier is not known. OfficeChai found no public statement from Anthropic about it, and the company's help page on the removed check mentions neither of the two.
 
 **Why it matters:** fraud checks like these are common, but the page that was meant to explain the matter left out a script that still runs. If you manage work computers, add Sift to your list of what the app sends out.
@@ -263,3 +265,4 @@ The companies reject this. OpenAI calls the account of the channel a "complete m
 43. FCA: consumers and AI agents. https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
 44. 9to5Mac: iPhone app previews in Codex Cloud. https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/
 45. GitHub: OpenBMB/MiniCPM-o. https://github.com/OpenBMB/MiniCPM-o
+46. Claude Help Center: chat titles and location data shared with Sift. https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
